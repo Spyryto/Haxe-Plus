@@ -1,0 +1,10 @@
+-cp docs/src
+-cp tools
+-main Docs
+--interp
+--next
+-cp docs/src
+-main Search
+-js build/docs/search.js
+--next
+repo-api.hxml

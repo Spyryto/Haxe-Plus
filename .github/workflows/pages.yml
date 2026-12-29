@@ -1,0 +1,32 @@
+name: Publish Haxe Docs
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Haxe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends haxe
+      - name: Verify and build
+        run: |
+          haxe test.hxml
+          haxe docs.hxml
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/docs
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

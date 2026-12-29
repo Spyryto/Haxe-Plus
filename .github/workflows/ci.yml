@@ -18,3 +18,18 @@ jobs:
           haxe --version
       - name: Run tests
         run: haxe test.hxml
+      - name: Build Haxe Docs and verify compiler metadata
+        run: |
+          haxe docs.hxml
+          haxe -cp tools --run RepoTool symbols build/tools-api.xml RepoTool > build/docs/tools-api.json
+          haxe -cp tools --run RepoTool symbols build/docs-api.xml > build/docs/docs-api.json
+          haxe -cp tools --run RepoTool symbols build/search-api.xml > build/docs/search-api.json
+          python3 -c 'import json; d=json.load(open("build/docs/tools-api.json")); assert any(x["path"]=="RepoTool" and "symbols" in x["xml"] for x in d)'
+          python3 -c 'import json; assert any(x["path"]=="tools/RepoTool.hx" for x in json.load(open("build/docs/repo.json")))'
+          test -s build/docs/index.html
+          test -s build/docs/search.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haxe-docs
+          path: build/docs/
+          if-no-files-found: error

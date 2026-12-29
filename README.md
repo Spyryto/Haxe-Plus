@@ -1,17 +1,32 @@
 # Haxe Plus
 
-Experimental extensions and tools built on standard Haxe, favoring simplicity, static typing and minimal dependencies.
+Haxe Plus is an experimental collection of tools and extensions for standard Haxe. The aim is to make Haxe projects easier to understand, develop and maintain without introducing a framework or modifying the compiler.
 
-The project starts without a compiler fork. We will add libraries, macros or tooling only to solve concrete problems and keep each addition independently testable.
+## Try it
 
-## Run the tests
-
-Install Haxe 4.x, then run from the repository root:
+You need Haxe 4.x and Git on your PATH. No Haxelib packages are required.
 
 ```sh
-haxe test.hxml
+git clone https://github.com/Spyryto/Haxe-Plus.git
+cd Haxe-Plus
+haxe docs.hxml
 ```
 
-The initial test is an infrastructure smoke test, not a feature test.
+Open `build/docs/index.html` in your browser. The documentation, search and repository index work offline.
 
-Development rules are in [AGENTS.md](AGENTS.md).
+## Explore the code
+
+From the repository root:
+
+```sh
+haxe -cp tools --run RepoTool index
+haxe -cp tools --run RepoTool find RepoTool
+```
+
+These commands return JSON. Shortcuts: `hp.bat` on Windows, `./hp` on Unix.
+
+## Contribute
+
+Run `haxe test.hxml` before submitting changes. Read [AGENTS.md](AGENTS.md) for development rules and [Preview setup](docs/preview-setup.md) if you administer the preview site.
+
+Haxe Plus is at an early stage. The documentation and repository discovery tools are implemented; language extensions are not yet part of the project.

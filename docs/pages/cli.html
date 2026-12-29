@@ -1,0 +1,43 @@
+<article>
+  <h1>Explore the code with the CLI</h1>
+  <p>Use the repository CLI when you want to find where something lives, locate a text occurrence or see type information from Haxe itself. The outputs are JSON, so the same commands can be used by a person, a script or an AI agent.</p>
+  <h2>Run a command</h2>
+  <p>Work from the repository root. The following three commands are equivalent:</p>
+  <table>
+    <thead><tr><th scope="col">Environment</th><th scope="col">Command</th></tr></thead>
+    <tbody>
+      <tr><td>Any platform</td><td><code>haxe -cp tools --run RepoTool index</code></td></tr>
+      <tr><td>Windows</td><td><code>hp.bat index</code></td></tr>
+      <tr><td>Unix</td><td><code>./hp index</code></td></tr>
+    </tbody>
+  </table>
+  <p>The examples below use the Windows shortcut. On Unix, replace <code>hp.bat</code> with <code>./hp</code>. No separate installation of the CLI is required.</p>
+  <h2>Find the relevant files</h2>
+  <pre><code>hp.bat index</code></pre>
+  <p>Lists existing Git-tracked files with their repository-relative path, category and size in bytes. Use this to narrow your investigation before opening source files. Untracked files, including generated artifacts, are not included.</p>
+  <p>For a visual version of the same inventory, open the <a href="repository.html">repository index</a>.</p>
+  <h2>Locate an occurrence of a name or phrase</h2>
+  <pre><code>hp.bat find RepoTool
+hp.bat find "class RepoTool"</code></pre>
+  <p>Searches supported tracked text files, case-insensitively. Each hit has a file path, a one-based line number and the text of that line. Quoting a phrase makes it a single argument.</p>
+  <p>The first version returns at most 50 hits and skips files larger than 1 MiB or classified as other. This is a literal text search, not a semantic reference finder.</p>
+  <h2>Inspect the types known to Haxe</h2>
+  <p>First generate fresh compiler metadata:</p>
+  <pre><code>haxe docs.hxml</code></pre>
+  <p>Then inspect a type or filter by a name:</p>
+  <pre><code>hp.bat symbols build/tools-api.xml RepoTool</code></pre>
+  <p>Each result includes the type path, kind, source file and the compiler's XML representation of that declaration. With no filter, the command returns all matching project types in the selected XML file. It excludes standard library types whose source files are not tracked in the repository.</p>
+  <table>
+    <thead><tr><th scope="col">Metadata file</th><th scope="col">Compilation target</th></tr></thead>
+    <tbody>
+      <tr><td><code>build/tools-api.xml</code></td><td>Repository CLI (interpreter)</td></tr>
+      <tr><td><code>build/docs-api.xml</code></td><td>Documentation generator (interpreter)</td></tr>
+      <tr><td><code>build/search-api.xml</code></td><td>Browser search (JavaScript)</td></tr>
+    </tbody>
+  </table>
+  <p>These are the types emitted for the corresponding compilation, not a complete semantic index of every file or a cross-target dependency graph. Regenerate the metadata after changing code.</p>
+  <h2>Save results for another program</h2>
+  <pre><code>hp.bat index &gt; repo-index.json
+hp.bat find RepoTool &gt; matches.json</code></pre>
+  <p>The commands write JSON to standard output. Save the results only when you need them; they are derived from the current checkout and need not be committed.</p>
+</article>
