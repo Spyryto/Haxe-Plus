@@ -1,3 +1,8 @@
 -cp test
 -main Smoke
 --interp
+--next
+-cp test
+-cp docs/src
+-main DocsTest
+--interp

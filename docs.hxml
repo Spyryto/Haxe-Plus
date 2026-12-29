@@ -1,0 +1,7 @@
+-cp docs/src
+-main Docs
+--interp
+--next
+-cp docs/src
+-main Search
+-js build/docs/search.js

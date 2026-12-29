@@ -1,0 +1,15 @@
+<article>
+  <h1>Authoring documentation</h1>
+  <p>Each topic lives in one semantic HTML article in <code>docs/pages/</code>. The article is the source of truth; navigation, search and the JSON index are derived from it.</p>
+  <h2>Add a page</h2>
+  <p>Create a lowercase filename such as <code>typed-externs.html</code> with a single article and one direct h1 heading:</p>
+  <pre><code>&lt;article&gt;
+  &lt;h1&gt;Typed externs&lt;/h1&gt;
+  &lt;p&gt;Describe the capability here.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+  <p>Use XML-compatible HTML: close tags, escape ampersands and use self-closing syntax for void elements. Use Unicode or numeric character references instead of HTML-only named entities. Link to other pages with relative filenames.</p>
+  <h2>Build</h2>
+  <pre><code>haxe docs.hxml</code></pre>
+  <p>Pages are discovered automatically. The homepage appears first; remaining articles are ordered by filename. The generated <code>index.json</code> contains the URL, heading and plain text of each page, making the same information machine-readable.</p>
+  <p>Edit source articles, not the generated files in <code>build/docs/</code>.</p>
+</article>

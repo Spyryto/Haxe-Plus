@@ -2,16 +2,12 @@
 
 Experimental extensions and tools built on standard Haxe, favoring simplicity, static typing and minimal dependencies.
 
-The project starts without a compiler fork. We will add libraries, macros or tooling only to solve concrete problems and keep each addition independently testable.
-
-## Run the tests
-
-Install Haxe 4.x, then run from the repository root:
+Start with [Haxe Docs](docs/pages/index.html), the canonical project documentation. For the complete browsable site, install Haxe 4.x and run:
 
 ```sh
-haxe test.hxml
+haxe docs.hxml
 ```
 
-The initial test is an infrastructure smoke test, not a feature test.
+Open `build/docs/index.html` in a browser (no server required).
 
-Development rules are in [AGENTS.md](AGENTS.md).
+Run tests with `haxe test.hxml`. Development rules are in [AGENTS.md](AGENTS.md).

@@ -18,3 +18,13 @@ jobs:
           haxe --version
       - name: Run tests
         run: haxe test.hxml
+      - name: Build Haxe Docs
+        run: |
+          haxe docs.hxml
+          test -s build/docs/index.html
+          test -s build/docs/index.json
+          test -s build/docs/search.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haxe-docs
+          path: build/docs/
