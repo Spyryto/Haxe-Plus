@@ -1,15 +1,12 @@
 <article>
   <h1>Authoring documentation</h1>
-  <p>Each topic lives in one semantic HTML article in <code>docs/pages/</code>. The article is the source of truth; navigation, search and the JSON index are derived from it.</p>
-  <h2>Add a page</h2>
-  <p>Create a lowercase filename such as <code>typed-externs.html</code> with a single article and one direct h1 heading:</p>
-  <pre><code>&lt;article&gt;
-  &lt;h1&gt;Typed externs&lt;/h1&gt;
-  &lt;p&gt;Describe the capability here.&lt;/p&gt;
-&lt;/article&gt;</code></pre>
-  <p>Use XML-compatible HTML: close tags, escape ampersands and use self-closing syntax for void elements. Use Unicode or numeric character references instead of HTML-only named entities. Link to other pages with relative filenames.</p>
-  <h2>Build</h2>
-  <pre><code>haxe docs.hxml</code></pre>
-  <p>Pages are discovered automatically. The homepage appears first; remaining articles are ordered by filename. The generated <code>index.json</code> contains the URL, heading and plain text of each page, making the same information machine-readable.</p>
-  <p>Edit source articles, not the generated files in <code>build/docs/</code>.</p>
+  <p>Derive information from tracked source files, typed compiler output and tests first. An article is needed only for editorial knowledge that cannot be derived from these sources.</p>
+  <h2>Repository discovery</h2>
+  <pre><code>hp index
+hp find RepoTool
+hp symbols build/tools-api.xml RepoTool</code></pre>
+  <p>Run from the root (use <code>./hp</code> on Unix or <code>hp.bat</code> on Windows). The commands return JSON with source paths, matching source lines or compiler-derived symbols. Run <code>haxe docs.hxml</code> first to generate typed XML for the current tool targets.</p>
+  <h2>Editorial articles</h2>
+  <p>When an explanation is not already present in the repository, add a semantic HTML article in <code>docs/pages/</code>. Use XML-compatible HTML with one direct h1 heading, close tags and link using relative page filenames. Other formats can be added when justified.</p>
+  <p>Edit source material, not generated files in <code>build/docs/</code>.</p>
 </article>

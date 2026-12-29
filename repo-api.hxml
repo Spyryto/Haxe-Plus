@@ -1,0 +1,21 @@
+-cp docs/src
+-cp tools
+-main Docs
+--interp
+--no-output
+-D doc-gen
+-xml build/docs-api.xml
+--next
+-cp docs/src
+-main Search
+-js build/search-api.js
+--no-output
+-D doc-gen
+-xml build/search-api.xml
+--next
+-cp tools
+-main RepoTool
+--interp
+--no-output
+-D doc-gen
+-xml build/tools-api.xml

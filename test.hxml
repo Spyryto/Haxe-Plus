@@ -4,5 +4,11 @@
 --next
 -cp test
 -cp docs/src
+-cp tools
 -main DocsTest
+--interp
+--next
+-cp test
+-cp tools
+-main RepoToolTest
 --interp

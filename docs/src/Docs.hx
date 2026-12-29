@@ -71,7 +71,7 @@ class Docs {
 </aside>
 <main id="content">${page.html}</main>
 </div>
-<footer>Haxe Plus · <a href="index.json">JSON index</a></footer>
+<footer>Haxe Plus · <a href="index.json">JSON index</a> · <a href="repo.json">Repository JSON</a></footer>
 </body>
 </html>';
     }
@@ -82,6 +82,9 @@ class Docs {
         if (!names.remove("index.html")) throw "Missing docs/pages/index.html";
         names.unshift("index.html");
         final pages = [for (name in names) readPage(name, File.getContent(source + "/" + name))];
+        final repo = RepoTool.repositoryIndex();
+        pages.push(readPage("repository.html", RepoTool.repositoryArticle(repo)));
+        names.push("repository.html");
         FileSystem.createDirectory(output);
         // Remove stale generated HTML pages; never touch source files.
         for (name in FileSystem.readDirectory(output))
@@ -89,6 +92,7 @@ class Docs {
                 FileSystem.deleteFile(output + "/" + name);
         for (page in pages) File.saveContent(output + "/" + page.url, render(page, pages));
         File.saveContent(output + "/index.json", indexJson(pages));
+        File.saveContent(output + "/repo.json", Json.stringify(repo, null, "  "));
         File.copy("docs/style.css", output + "/style.css");
         Sys.println('Generated ${pages.length} documentation pages in ${output}');
     }

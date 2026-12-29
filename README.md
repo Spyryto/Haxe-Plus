@@ -2,12 +2,20 @@
 
 Experimental extensions and tools built on standard Haxe, favoring simplicity, static typing and minimal dependencies.
 
-Start with [Haxe Docs](docs/pages/index.html), the canonical project documentation. For the complete browsable site, install Haxe 4.x and run:
+Install Haxe 4.x and Git, then work from the repository root:
 
 ```sh
+haxe test.hxml
 haxe docs.hxml
 ```
 
-Open `build/docs/index.html` in a browser (no server required).
+Open `build/docs/index.html` in a browser. For programmatic discovery:
 
-Run tests with `haxe test.hxml`. Development rules are in [AGENTS.md](AGENTS.md).
+```sh
+haxe -cp tools --run RepoTool index
+haxe -cp tools --run RepoTool find RepoTool
+haxe -cp tools --run RepoTool symbols build/tools-api.xml RepoTool
+```
+
+The same commands are available as `hp.bat` on Windows and `./hp` on Unix.
+Documentation is derived where possible; see [AGENTS.md](AGENTS.md).

@@ -1,9 +1,9 @@
 # Haxe Plus — development rules
 
 - Use standard Haxe first: libraries, abstracts, externs and macros before compiler changes. A compiler fork requires an explicit decision backed by a minimal reproducible limitation.
-- Prefer small, independent modules, static types, clear APIs and explicit behavior. Avoid frameworks, unnecessary dependencies and speculative abstractions.
-- Implement only the agreed capability. Keep unrelated refactors out of a task.
-- Add a minimal executable example or regression test for every new capability. Preserve existing behavior unless a change is agreed.
-- Keep documentation close to the capability. Do not duplicate specifications across README, issues and source files.
-- Run `haxe test.hxml` before proposing a change; report any verification that could not be performed. Do not merge if CI fails.
-- Keep changes reviewable: concise commits, precise issue scope and short summaries of decisions and trade-offs.
+- Prefer small independent modules, static types, clear APIs and explicit behavior. Avoid speculative abstractions and unnecessary dependencies.
+- For repository discovery, start with `haxe -cp tools --run RepoTool index` and `find <literal>` (once available). Prefer compiler-derived type information via `symbols <xml> [literal]` to guessing signatures from text.
+- Never ask the programmer to repeat information already present and mechanically derivable from source, typed declarations, examples or tests. Only write editorial knowledge where needed; generated HTML and JSON are projections.
+- Implement only the agreed capability. Add an executable example or regression test for new behavior.
+- Run `haxe test.hxml` and `haxe docs.hxml`; report verification gaps. Do not merge if CI fails. For documentation changes, review the exact tested preview before merging.
+- Keep changes reviewable and decisions concise.
