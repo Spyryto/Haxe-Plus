@@ -1,12 +1,25 @@
 <article>
-  <h1>Getting started</h1>
-  <p>Install Haxe 4.x. No Haxelib packages are required.</p>
-  <h2>Build the documentation</h2>
+  <h1>Get started</h1>
+  <p>Build and explore Haxe Plus locally. You will need Haxe 4.x, Git and a web browser. There are no additional Haxelib packages to install.</p>
+  <h2>1. Check your environment</h2>
+  <p>Open a terminal (Command Prompt on Windows is fine) and run:</p>
+  <pre><code>haxe --version
+git --version</code></pre>
+  <p>Both commands should print a version. If one is not recognized, install it and make sure its executable is on your PATH before continuing.</p>
+  <h2>2. Get the project</h2>
+  <pre><code>git clone https://github.com/Spyryto/Haxe-Plus.git
+cd Haxe-Plus</code></pre>
+  <p>Run the remaining commands from this directory. If you already have a clone, open that directory instead.</p>
+  <h2>3. Build and open the documentation</h2>
   <pre><code>haxe docs.hxml</code></pre>
-  <p>Open <code>build/docs/index.html</code> in a browser. The generated website also works offline.</p>
-  <h2>Run tests</h2>
+  <p>Open <code>build/docs/index.html</code> in your browser. You can read the guides, search the pages and browse the repository index without a web server or network connection.</p>
+  <p>The same command also generates compiler metadata under <code>build/</code> for the <a href="cli.html">code discovery CLI</a>.</p>
+  <h2>4. Run the tests</h2>
   <pre><code>haxe test.hxml</code></pre>
-  <p>The tests cover a basic macro and the documentation generator.</p>
-  <h2>Development</h2>
-  <p>Follow the project's <a href="https://github.com/Spyryto/Haxe-Plus/blob/main/AGENTS.md">development rules</a> for code changes.</p>
+  <p>A successful run checks the macro smoke test, documentation generator and repository discovery tools. CI additionally builds the site and checks the compiler-generated metadata.</p>
+  <h2>Where next?</h2>
+  <ul>
+    <li><a href="cli.html">Use the CLI to locate code and inspect types.</a></li>
+    <li><a href="authoring.html">Update the documentation.</a></li>
+  </ul>
 </article>

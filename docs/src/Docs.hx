@@ -80,6 +80,8 @@ class Docs {
         final names = [for (name in FileSystem.readDirectory(source)) if (name.endsWith(".html")) name];
         names.sort(Reflect.compare);
         if (!names.remove("index.html")) throw "Missing docs/pages/index.html";
+        for (preferred in ["cli.html", "getting-started.html"])
+            if (names.remove(preferred)) names.unshift(preferred);
         names.unshift("index.html");
         final pages = [for (name in names) readPage(name, File.getContent(source + "/" + name))];
         final repo = RepoTool.repositoryIndex();

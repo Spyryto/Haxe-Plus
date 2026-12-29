@@ -41,3 +41,13 @@ footer { border-top: 1px solid var(--line); padding: 1rem clamp(1rem, 4vw, 3rem)
   nav ul { display: flex; flex-wrap: wrap; margin: .6rem 0 0; }
   main { padding-top: 2rem; }
 }
+
+/* Reading and reference tables */
+main p, main li { max-width: 72ch; }
+.guide-links { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.guide-links li { border: 1px solid var(--line); background: var(--panel); border-radius: .5rem; padding: .8rem 1rem; }
+.guide-links p { margin: .25rem 0 0; color: var(--muted); }
+main table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; font-size: .94rem; }
+main th, main td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .6rem .8rem; }
+main th { font-weight: 650; color: var(--muted); background: var(--panel); }
+main td code { overflow-wrap: anywhere; }

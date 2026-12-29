@@ -1,12 +1,31 @@
 <article>
-  <h1>Authoring documentation</h1>
-  <p>Derive information from tracked source files, typed compiler output and tests first. An article is needed only for editorial knowledge that cannot be derived from these sources.</p>
-  <h2>Repository discovery</h2>
-  <pre><code>hp index
-hp find RepoTool
-hp symbols build/tools-api.xml RepoTool</code></pre>
-  <p>Run from the root (use <code>./hp</code> on Unix or <code>hp.bat</code> on Windows). The commands return JSON with source paths, matching source lines or compiler-derived symbols. Run <code>haxe docs.hxml</code> first to generate typed XML for the current tool targets.</p>
-  <h2>Editorial articles</h2>
-  <p>When an explanation is not already present in the repository, add a semantic HTML article in <code>docs/pages/</code>. Use XML-compatible HTML with one direct h1 heading, close tags and link using relative page filenames. Other formats can be added when justified.</p>
-  <p>Edit source material, not generated files in <code>build/docs/</code>.</p>
+  <h1>Maintain the documentation</h1>
+  <p>Start by identifying what changed. A new function, an example and an architectural decision do not need the same kind of documentation.</p>
+  <h2>Where to make a change</h2>
+  <table>
+    <thead><tr><th scope="col">Information</th><th scope="col">Where it belongs</th></tr></thead>
+    <tbody>
+      <tr><td>A type, signature or default value</td><td>The Haxe source declaration</td></tr>
+      <tr><td>What a public API means</td><td>A useful documentation comment next to the declaration</td></tr>
+      <tr><td>What behavior is guaranteed</td><td>A test or executable example</td></tr>
+      <tr><td>How to perform a common task</td><td>An editorial guide</td></tr>
+      <tr><td>A development rule</td><td><code>AGENTS.md</code></td></tr>
+    </tbody>
+  </table>
+  <p>Do not write a second copy of information that can be obtained from the code. The current generator already derives a repository inventory and compiler metadata. Automatic extraction of full human-readable API guides is not implemented yet.</p>
+  <h2>Write a guide when a guide adds value</h2>
+  <p>A useful guide answers a question or helps someone finish a task. Explain prerequisites, show a command that works, describe its result and mention what to do if it fails. Keep reference details separate from the shortest working path.</p>
+  <p>If there is no suitable article yet, create a file in <code>docs/pages/</code> with a lowercase, hyphenated name. Use one article with one direct h1 heading:</p>
+  <pre><code>&lt;article&gt;
+  &lt;h1&gt;A task-oriented title&lt;/h1&gt;
+  &lt;p&gt;What the reader will accomplish.&lt;/p&gt;
+  &lt;h2&gt;How to do it&lt;/h2&gt;
+  &lt;p&gt;The shortest working path.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+  <p>Use XML-compatible HTML: close tags, escape ampersands and self-close void elements. Link to other articles using their filenames. The build discovers new pages automatically and updates navigation and search.</p>
+  <h2>Check your changes</h2>
+  <pre><code>haxe test.hxml
+haxe docs.hxml</code></pre>
+  <p>Open the generated site and follow the instructions you changed as if you were a new user. Check the narrow-screen layout, links, code examples and expected outputs. Do not edit the generated files in <code>build/docs/</code>.</p>
+  <p>For pull requests, review the exact tested preview before merging. Administrators can follow the <a href="https://github.com/Spyryto/Haxe-Plus/blob/main/docs/preview-setup.md">preview hosting setup</a>.</p>
 </article>
